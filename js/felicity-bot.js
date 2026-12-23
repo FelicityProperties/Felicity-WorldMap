@@ -67,7 +67,7 @@ export function initFelicityBot() {
         <img class="fbot__mark" src="assets/felicity-emblem.png" alt="" width="36" height="36">
         <div>
           <div class="fbot__title">Felicity Bot</div>
-          <div class="fbot__sub">Dubai property &amp; global macro desk</div>
+          <div class="fbot__sub">AI desk: Dubai property &amp; global macro</div>
         </div>
       </div>
       <div class="fbot__head-actions">
