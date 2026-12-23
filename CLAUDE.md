@@ -846,6 +846,11 @@ visits are not counted. Every visitor-supplied value is escaped on the
 dashboard. `tests/analytics.test.mjs` pins all of it. It lives in
 `api/data.js` because Hobby caps functions at twelve.
 
+`GET /api/data?layer=felicity-visits` (`&now=1` for the live count alone)
+gives the same counts, in Dubai days, to the owner's own private site and
+to nobody else: `lib/felicity.js` checks the token Vercel signs for that
+one project. Counts only; read-only; `tests/felicity.test.mjs` pins it.
+
 ### Phones and the installed app
 
 On phones (≤767px, `css/app-mobile.css`, loaded last) the main nav is a

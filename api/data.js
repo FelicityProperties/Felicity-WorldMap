@@ -7,6 +7,7 @@
 //   POST /api/data?layer=ingest&kind=…   the GitHub Actions relay pushes a fetched payload (bearer token)
 //   POST /api/data?layer=hit             a visit beacon (lib/analytics.js)
 //   GET  /api/data?layer=stats&range=7d  the owner's analytics (bearer ANALYTICS_KEY)
+//   GET  /api/data?layer=felicity-visits  visit counts for the owner's private site (lib/felicity.js)
 //   GET /api/data?layer=diag      one probe per upstream from this runtime, never cached
 //
 // Why the Edge runtime: from the Node serverless runtime (AWS us-east-1,
@@ -27,6 +28,7 @@ import { fetchFlights, fetchEvents, FLIGHTS_SOURCE, EVENTS_SOURCE } from '../lib
 import { fetchReason } from '../lib/fetch-reason.js';
 import { readLayer, writeLayer, tokenMatches, KINDS } from '../lib/live-store.js';
 import { buildEvent, recordEvent, readStats, RANGES } from '../lib/analytics.js';
+import { visitsHandler } from '../lib/felicity.js';
 
 export const config = { runtime: 'edge' };
 
@@ -108,6 +110,8 @@ async function handleStats(request) {
     return json({ ok: false, error: e.message }, 503);
   }
 }
+
+const handleFelicityVisits = visitsHandler();
 
 async function handleLayer(layer, request) {
   try {
@@ -194,6 +198,7 @@ export default async function handler(request) {
   const layer = url.searchParams.get('layer');
   if (layer === 'hit') return handleHit(request);
   if (layer === 'stats') return handleStats(request);
+  if (layer === 'felicity-visits') return handleFelicityVisits(request);
   if (layer === 'ingest') return handleLayer(layer, request);
   if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405);
   if (layer) return handleLayer(layer, request);
