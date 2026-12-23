@@ -98,7 +98,6 @@
   /* ── Floating buttons: above the tab bar, never over the bar itself ── */
   .floating-whatsapp { bottom: calc(var(--tabbar-h) + 14px) !important; right: 14px; width: 50px; height: 50px; }
   .fbot-launcher { bottom: calc(var(--tabbar-h) + 74px) !important; right: 14px; }
-  .fbot-launcher__label { display: none; }
   body.app-sheet-open .floating-whatsapp,
   body.app-sheet-open .fbot-launcher { opacity: 0; pointer-events: none; }
 

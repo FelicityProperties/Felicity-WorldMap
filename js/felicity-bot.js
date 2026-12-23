@@ -51,11 +51,9 @@ export function initFelicityBot() {
   const launcher = document.createElement('button');
   launcher.className = 'fbot-launcher';
   launcher.id = 'fbot-launcher';
-  launcher.setAttribute('aria-label', 'Ask Felicity Bot');
-  launcher.title = 'Ask Felicity Bot';
   launcher.innerHTML = `
-    <span class="fbot-launcher__mark">F</span>
-    <span class="fbot-launcher__label">Ask Felicity</span>`;
+    <img class="fbot-launcher__mark" src="assets/felicity-emblem.png" alt="" width="38" height="38">
+    <span class="fbot-launcher__label"><b>Felicity Bot</b> · AI chat</span>`;
   document.body.appendChild(launcher);
 
   panel = document.createElement('div');
@@ -66,7 +64,7 @@ export function initFelicityBot() {
   panel.innerHTML = `
     <div class="fbot__head">
       <div class="fbot__id">
-        <span class="fbot__mark">F</span>
+        <img class="fbot__mark" src="assets/felicity-emblem.png" alt="" width="36" height="36">
         <div>
           <div class="fbot__title">Felicity Bot</div>
           <div class="fbot__sub">Dubai property &amp; global macro desk</div>
