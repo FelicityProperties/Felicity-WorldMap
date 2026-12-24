@@ -1,0 +1,8 @@
+# Felicity Intelligence
+
+> A public global macro and market information dashboard by Felicity Properties, connecting global market developments with Dubai real estate research. The dashboard presents dynamic market information and registered Dubai Land Department real estate evidence where available.
+
+- [Felicity Intelligence dashboard](https://felicity-world-map.vercel.app/): global market and map-based research, Dubai real estate context and research displays.
+- [Sitemap](https://felicity-world-map.vercel.app/sitemap.xml)
+
+Check the source and date displayed alongside each figure. Market information and research are not guarantees, personalized investment advice, or live trading instructions.
