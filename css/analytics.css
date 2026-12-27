@@ -31,7 +31,7 @@
 .an-live { color: var(--text-secondary); }
 .an-live i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #22c55e; margin-right: 6px; vertical-align: middle; }
 
-.an-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+.an-kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 12px; }
 .an-kpi { background: var(--surface-card); border: 1px solid var(--border-default); border-radius: 12px; padding: 16px; }
 .an-kpi__label { font: 600 11px var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
 .an-kpi__value { font-size: 30px; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums; }

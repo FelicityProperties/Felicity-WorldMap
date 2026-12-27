@@ -89,6 +89,7 @@ function render(d) {
     kpi('Visits', fmt(t.sessions), t.visitors ? `${(t.sessions / t.visitors).toFixed(1)} per visitor` : ''),
     kpi('Page views', fmt(t.pageviews), `${fmt(t.tabViews)} tab switches`),
     kpi('Avg. time on site', dur(t.avgSecs), 'per visit, visible time'),
+    kpi('WhatsApp taps', fmt(t.whatsappTaps), t.whatsappTaps ? `in ${fmt(t.whatsappVisits)} ${t.whatsappVisits === 1 ? 'visit' : 'visits'}` : 'counted since 27 Dec 2026'),
   ].join('');
   $('an-chart').innerHTML = chart(d.series, d.bucket);
   $('an-countries').innerHTML = bars(d.countries, r => `${flag(r.k)} ${esc(countryName(r.k))}`);

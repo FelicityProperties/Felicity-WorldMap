@@ -35,6 +35,12 @@ check(buildEvent(body({ tab: '<img onerror>' }), hdr(CHROME_MAC), 'x').event.tab
 check(buildEvent(body({ kind: 'leave', secs: 1e9 }), hdr(CHROME_MAC), 'x').event.secs === 21600, 'time on site capped at six hours');
 check(refHost('https://felicity-world-map.vercel.app/x', 'felicity-world-map.vercel.app') === '' && refHost('javascript:alert(1)', 'x') === '', 'same-site and non-URL referrers are direct');
 
+// A tap on WhatsApp: that it happened and on which tab, nothing of the message
+const tap = buildEvent(body({ kind: 'whatsapp', tab: 'dubai', text: 'Hi Felicity', href: 'https://wa.me/971563520611?text=Hi' }), hdr(CHROME_MAC), 'x').event;
+check(tap?.kind === 'whatsapp' && tap.tab === 'dubai' && tap.secs === null && tap.ref === '' && !/wa\.me|Hi Felicity/.test(JSON.stringify(tap)), `WhatsApp tap kept without its message (${JSON.stringify(tap)})`);
+const { isWhatsApp } = await import('../js/analytics.js');
+check(['https://wa.me/971563520611?text=Hi', 'https://api.whatsapp.com/send?phone=1', 'whatsapp://send'].every(isWhatsApp) && !['https://example.com/wa.me/', 'mailto:a@b.c', null].some(isWhatsApp), 'WhatsApp links recognised, others not');
+
 // Parsing
 check(parseUA(IPHONE).device === 'mobile' && parseUA(IPHONE).os === 'iOS' && parseUA(IPHONE).browser === 'Safari', 'iPhone Safari parsed');
 check(isBot('Mozilla/5.0 (compatible; bingbot/2.0)') && !isBot(CHROME_MAC), 'bot test');

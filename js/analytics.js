@@ -2,9 +2,10 @@
 // ANALYTICS — first-party visit beacons (see lib/analytics.js)
 // ═══════════════════════════════════════════════════════════
 //
-// Sends three kinds of beacon to /api/data?layer=hit: a pageview on load,
-// a tab view when the reader switches tab, and on leaving, the seconds the
-// page was actually visible. No cookies, no IP stored, no third party.
+// Sends four kinds of beacon to /api/data?layer=hit: a pageview on load,
+// a tab view when the reader switches tab, a tap on a link that opens our
+// WhatsApp (never the message), and on leaving, the seconds the page was
+// actually visible. No cookies, no IP stored, no third party.
 //
 // Not tracked at all: browsers sending Do-Not-Track or Global Privacy
 // Control, and the owner's own browser once the dashboard has been opened
@@ -61,10 +62,22 @@ export function initAnalytics(initialTab) {
   try { start(initialTab); } catch { /* analytics must never break the page */ }
 }
 
+/** A link that opens a WhatsApp chat, wherever it sits on the page. */
+export const isWhatsApp = href => /^(https:\/\/(wa\.me|(api|web)\.whatsapp\.com)\/|whatsapp:)/i.test(href || '');
+
+// Reported at once: WhatsApp usually takes the reader off the page
+function onTap(e) {
+  if (e.type === 'auxclick' && e.button !== 1) return;
+  const a = e.target?.closest?.('a[href]');
+  if (a && isWhatsApp(a.getAttribute('href')) && !optedOut()) send({ kind: 'whatsapp', tab: lastTab });
+}
+
 function start(initialTab) {
   if (optedOut()) return;
   lastTab = initialTab || null;
   send({ kind: 'pageview', tab: lastTab, ref: document.referrer || '', newVisitor: getIds().newVisitor });
+  document.addEventListener('click', onTap, true);
+  document.addEventListener('auxclick', onTap, true);
   if (document.visibilityState === 'visible') visibleSince = Date.now();
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
