@@ -25,6 +25,7 @@ import { DESK_CALLS, DESK_CALLS_NOTE, HISTORICAL_ANALOGS, PLAYBOOK_NOTE, renderC
 import { escapeHtml as safeEscape, safeUrl } from './safe.js';
 import { initAnalytics, trackTab } from './analytics.js';
 import { initAppShell, requestedTab } from './app-shell.js';
+import { initGoogleReviews } from './google-reviews.js';
 
 // ── State ──
 let activeTab = 'overview';
@@ -88,6 +89,7 @@ async function boot() {
   // service worker, ?tab= deep links (the manifest's shortcuts). After
   // routing, so a deep link's nav click has a listener to land on.
   initAppShell();
+  initGoogleReviews();
 
   // Layer control handlers
   initLayerControls();

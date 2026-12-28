@@ -563,6 +563,43 @@
   }
 }
 
+/* ── Our rating on Google (js/google-reviews.js) ──
+   In the footer beside "WhatsApp us"; on a wide screen, beside the floating
+   WhatsApp button instead. White, as Google asks behind its name. */
+.google-reviews {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 7px 14px;
+  background: #fff;
+  color: #0b1a33;
+  border: 1px solid #d9b46a;
+  border-radius: var(--radius-md);
+  line-height: 1.3;
+  text-decoration: none;
+}
+.google-reviews:empty { display: none; }
+.google-reviews strong { font-size: 13px; font-weight: 600; }
+.google-reviews span { font-size: 11px; color: #4a566e; }
+.google-reviews:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.google-reviews:focus-visible { outline: 2px solid #d9b46a; outline-offset: 2px; }
+.site-footer .google-reviews { margin-top: var(--space-3); }
+.google-reviews--floating { display: none; }
+
+@media (min-width: 1280px) {
+  .site-footer .google-reviews { display: none; }
+  .google-reviews--floating:not(:empty) {
+    display: inline-flex;
+    position: fixed;
+    bottom: 54px;
+    right: 88px;
+    height: 52px;
+    z-index: var(--z-panel);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  }
+}
+
 /* ── Floating WhatsApp Button ── */
 .floating-whatsapp {
   position: fixed;
