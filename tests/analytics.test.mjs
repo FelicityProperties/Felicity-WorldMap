@@ -38,7 +38,9 @@ check(refHost('https://felicity-world-map.vercel.app/x', 'felicity-world-map.ver
 // A tap on WhatsApp: that it happened and on which tab, nothing of the message
 const tap = buildEvent(body({ kind: 'whatsapp', tab: 'dubai', text: 'Hi Felicity', href: 'https://wa.me/971563520611?text=Hi' }), hdr(CHROME_MAC), 'x').event;
 check(tap?.kind === 'whatsapp' && tap.tab === 'dubai' && tap.secs === null && tap.ref === '' && !/wa\.me|Hi Felicity/.test(JSON.stringify(tap)), `WhatsApp tap kept without its message (${JSON.stringify(tap)})`);
-const { isWhatsApp } = await import('../js/analytics.js');
+for (const kind of ['call', 'email']) check(buildEvent(body({ kind, href: 'mailto:a@b.c' }), hdr(CHROME_MAC), 'x').event?.kind === kind, `a tap to ${kind} is kept`);
+const { isWhatsApp, tapKind } = await import('../js/analytics.js');
+check([['https://wa.me/1', 'whatsapp'], ['tel:+971563520611', 'call'], ['mailto:a@b.c?subject=x', 'email'], ['https://example.com/tel:1', null], ['#tab', null], [null, null]].every(([href, kind]) => tapKind(href) === kind), 'the three kinds of contact links told apart, every other link left alone');
 check(['https://wa.me/971563520611?text=Hi', 'https://api.whatsapp.com/send?phone=1', 'whatsapp://send'].every(isWhatsApp) && !['https://example.com/wa.me/', 'mailto:a@b.c', null].some(isWhatsApp), 'WhatsApp links recognised, others not');
 
 // Parsing

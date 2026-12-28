@@ -4,7 +4,8 @@
 //
 // Sends four kinds of beacon to /api/data?layer=hit: a pageview on load,
 // a tab view when the reader switches tab, a tap on a link that opens our
-// WhatsApp (never the message), and on leaving, the seconds the page was
+// WhatsApp, calls us or writes us an email (which of the three, never a
+// message), and on leaving, the seconds the page was
 // actually visible. No cookies, no IP stored, no third party.
 //
 // Not tracked at all: browsers sending Do-Not-Track or Global Privacy
@@ -65,11 +66,15 @@ export function initAnalytics(initialTab) {
 /** A link that opens a WhatsApp chat, wherever it sits on the page. */
 export const isWhatsApp = href => /^(https:\/\/(wa\.me|(api|web)\.whatsapp\.com)\/|whatsapp:)/i.test(href || '');
 
-// Reported at once: WhatsApp usually takes the reader off the page
+/** What a tap on a link is counted as: 'whatsapp', 'call' or 'email'; null for every other link. */
+export const tapKind = href => isWhatsApp(href) ? 'whatsapp' : /^tel:/i.test(href || '') ? 'call' : /^mailto:/i.test(href || '') ? 'email' : null;
+
+// Reported at once: such a link usually takes the reader off the page
 function onTap(e) {
   if (e.type === 'auxclick' && e.button !== 1) return;
   const a = e.target?.closest?.('a[href]');
-  if (a && isWhatsApp(a.getAttribute('href')) && !optedOut()) send({ kind: 'whatsapp', tab: lastTab });
+  const kind = a && tapKind(a.getAttribute('href'));
+  if (kind && !optedOut()) send({ kind, tab: lastTab });
 }
 
 function start(initialTab) {

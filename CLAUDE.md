@@ -829,8 +829,9 @@ fabrication and has been removed. The rule generalises beyond Dubai:
 ### Owner analytics (`/analytics.html`)
 
 First-party and private by construction: `js/analytics.js` sends a
-beacon to `POST /api/data?layer=hit` on load, on each tab switch, and on
-leaving (visible seconds). `lib/analytics.js` stores tab, referrer
+beacon to `POST /api/data?layer=hit` on load, on each tab switch, on a tap
+on a WhatsApp, phone or email link (which of the three, never a message),
+and on leaving (visible seconds). `lib/analytics.js` stores tab, referrer
 **host**, Vercel edge geo (country/region/city), coarse device/browser/OS,
 and random first-party visitor and session ids in Postgres
 (`analytics_events`, created on demand, 400 days kept). It never stores
@@ -847,8 +848,9 @@ dashboard. `tests/analytics.test.mjs` pins all of it. It lives in
 `api/data.js` because Hobby caps functions at twelve.
 
 `GET /api/data?layer=felicity-visits` (`&now=1` for the live count alone)
-gives the same counts, in Dubai days, to the owner's own private site and
-to nobody else: `lib/felicity.js` checks the token Vercel signs for that
+gives the counts, in Dubai days, with the taps on WhatsApp, phone and email
+links, to the owner's own private site and to nobody else (visitors there are
+the people with a page view that day, not with any event): `lib/felicity.js` checks the token Vercel signs for that
 one project. Counts only; read-only; `tests/felicity.test.mjs` pins it.
 
 ### Phones and the installed app

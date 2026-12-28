@@ -18,7 +18,7 @@ function token(claims = {}, { key = vercel.privateKey, head = {} } = {}) {
   return `${text}.${sign('RSA-SHA256', Buffer.from(text), key).toString('base64url')}`;
 }
 
-const ROW = { today: '2026-03-01', now: 2, since: '2025-12-31', days: [{ day: '2026-03-01', visitors: 3, views: 5 }, { day: '2026-02-27', visitors: 1, views: 0 }] };
+const ROW = { today: '2026-03-01', now: 2, since: '2025-12-31', days: [{ day: '2026-03-01', visitors: 3, views: 5, whatsapp: 2, call: 1, email: 0 }, { day: '2026-02-27', visitors: 1, views: 1, whatsapp: 0, call: 0, email: 1 }] };
 async function ask(authorization, { read = async () => ROW, fetchKeys = async () => JWKS, method = 'GET', query = '' } = {}) {
   const reads = [];
   const handler = visitsHandler(days => { reads.push(days); return read(); }, callerCheck(fetchKeys));
@@ -67,8 +67,10 @@ check(await isCaller(`Bearer ${token()}`, Date.now() + 11 * 60_000) && fetches =
 const full = await ask(`Bearer ${token()}`);
 const f = JSON.parse(full.text);
 check(full.status === 200 && full.headers.get('cache-control') === 'private, no-store' && /noindex/.test(full.headers.get('x-robots-tag')), 'the right token is answered, never cached or indexed');
-check(full.reads[0] === 30 && Object.keys(f).join() === 'at,since,now,today,days', `the full answer (${Object.keys(f)})`);
+check(full.reads[0] === 30 && Object.keys(f).join() === 'at,since,now,today,days,clicks', `the full answer (${Object.keys(f)})`);
 check(f.since === '2025-12-31' && f.now === 2 && f.today.visitors === 3 && f.today.views === 5, 'since, now and today');
+check(f.today.whatsapp === 2 && f.today.call === 1 && f.today.email === 0 && f.days[27].email === 1 && f.days[28].whatsapp === 0, 'taps per day, a quiet day is a zero');
+check(JSON.stringify(f.clicks) === JSON.stringify({ whatsapp: '2026-12-27', call: '2026-12-28', email: '2026-12-28' }), 'since when each kind of tap is counted');
 check(f.days.length === 30 && f.days[0].day === '2026-01-31' && f.days[29].day === '2026-03-01' && f.days[29].views === 5, 'thirty days, oldest first, today last');
 check(f.days[28].day === '2026-02-28' && f.days[28].visitors === 0 && f.days[28].views === 0 && f.days[27].visitors === 1, 'a quiet day is a zero');
 const now = await ask(`Bearer ${token()}`, { query: '&now=1' });
@@ -84,6 +86,7 @@ check(down.status === 503 && down.text === '' && !logged.join().includes('secret
 
 // The query reads and nothing else, and hands out no ids
 const text = visitsQuery((parts) => parts.join('$'));
+check(/count\(DISTINCT visitor\) FILTER \(WHERE kind = 'pageview'\)\)::int AS visitors/.test(text), 'a visitor is somebody who opened the page that day, not one whose open page only sent "leave"');
 check(!/insert|update|delete|create|alter|session|country|city/i.test(text), 'the query only reads, and only counts');
 
 // The route: Vercel's keys come from its own address; without a database, or a token, nothing is answered
