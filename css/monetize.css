@@ -587,7 +587,8 @@
 .site-footer .google-reviews { margin-top: var(--space-3); }
 .google-reviews--floating { display: none; }
 
-@media (min-width: 1280px) {
+/* From 1440px: on a narrower screen it would sit over the Ask button. */
+@media (min-width: 1440px) {
   .site-footer .google-reviews { display: none; }
   .google-reviews--floating:not(:empty) {
     display: inline-flex;
